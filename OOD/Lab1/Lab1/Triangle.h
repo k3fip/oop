@@ -19,4 +19,5 @@ public:
     
     double Area() const override;
     double Perimeter() const override;
+    std::string GetName() const override;
 };

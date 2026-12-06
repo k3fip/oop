@@ -124,13 +124,8 @@ void App::WriteResults(const std::string& filename,
     for (const auto& shape : shapes)
     {
         const IShape* raw = shape.get();
-        std::string type(Config::KW_UNKNOWN);
 
-        if (dynamic_cast<const Triangle*>(raw))       type = Config::KW_TRIANGLE;
-        else if (dynamic_cast<const Rectangle*>(raw)) type = Config::KW_RECTANGLE;
-        else if (dynamic_cast<const Circle*>(raw))    type = Config::KW_CIRCLE;
-
-        file << type
+        file << shape->GetName()
             << Config::OUT_PERIMETER_PREFIX << shape->Perimeter()
             << Config::OUT_AREA_SEPARATOR << shape->Area()
             << Config::OUT_LINE_END;

@@ -20,8 +20,7 @@ template <> struct IsValidShapePair<sf::CircleShape, Circle> : std::true_type {}
 template <> struct IsValidShapePair<sf::ConvexShape, Triangle> : std::true_type {};
 
 template <typename TSFMLShape, typename TModel>
-inline constexpr bool IsValidShapePairV =
-IsValidShapePair<TSFMLShape, TModel>::value;
+inline constexpr bool IsValidShapePairV = IsValidShapePair<TSFMLShape, TModel>::value;
 
 
 
@@ -37,7 +36,6 @@ public:
     void Draw(sf::RenderWindow& window) const override;
 
 private:
-    const TModel& m_model;
     TSFMLShape m_sfmlShape;
 
     static void Configure(sf::RectangleShape& target, const Rectangle& rect);
@@ -47,9 +45,8 @@ private:
 
 template <typename TSFMLShape, typename TModel>
 ShapeAdapter<TSFMLShape, TModel>::ShapeAdapter(const TModel& shape)
-    : m_model(shape)
 {
-    Configure(m_sfmlShape, m_model);
+    Configure(m_sfmlShape, shape);
 }
 
 template <typename TSFMLShape, typename TModel>
@@ -59,7 +56,8 @@ void ShapeAdapter<TSFMLShape, TModel>::Draw(sf::RenderWindow& window) const {
 
 template <typename TSFMLShape, typename TModel>
 void ShapeAdapter<TSFMLShape, TModel>::Configure(sf::RectangleShape& target,
-    const Rectangle& rect) {
+    const Rectangle& rect) 
+{
     float left = std::min(rect.GetP1().x, rect.GetP2().x);
     float top = std::min(rect.GetP1().y, rect.GetP2().y);
 
@@ -72,7 +70,8 @@ void ShapeAdapter<TSFMLShape, TModel>::Configure(sf::RectangleShape& target,
 
 template <typename TSFMLShape, typename TModel>
 void ShapeAdapter<TSFMLShape, TModel>::Configure(sf::CircleShape& target,
-    const Circle& circle) {
+    const Circle& circle) 
+{
     float r = circle.GetRadius();
     Point c = circle.GetCenter();
 
@@ -85,7 +84,8 @@ void ShapeAdapter<TSFMLShape, TModel>::Configure(sf::CircleShape& target,
 
 template <typename TSFMLShape, typename TModel>
 void ShapeAdapter<TSFMLShape, TModel>::Configure(sf::ConvexShape& target,
-    const Triangle& tri) {
+    const Triangle& tri) 
+{
     target.setPointCount(3);
     target.setPoint(0, { tri.GetP1().x, tri.GetP1().y });
     target.setPoint(1, { tri.GetP2().x, tri.GetP2().y });

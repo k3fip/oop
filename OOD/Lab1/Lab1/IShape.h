@@ -11,4 +11,5 @@ public:
 
     virtual double Area() const = 0;
     virtual double Perimeter() const = 0;
+    virtual std::string GetName() const = 0;
 };

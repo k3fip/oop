@@ -34,3 +34,8 @@ double Rectangle::Perimeter() const
 {
     return 2 * (m_width + m_height);
 }
+
+std::string Rectangle::GetName() const
+{
+    return Config::KW_RECTANGLE;
+}

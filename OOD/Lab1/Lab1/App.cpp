@@ -123,8 +123,6 @@ void App::WriteResults(const std::string& filename,
 
     for (const auto& shape : shapes)
     {
-        const IShape* raw = shape.get();
-
         file << shape->GetName()
             << Config::OUT_PERIMETER_PREFIX << shape->Perimeter()
             << Config::OUT_AREA_SEPARATOR << shape->Area()
@@ -134,7 +132,7 @@ void App::WriteResults(const std::string& filename,
 
 void App::RenderShapes()
 {
-    auto shapes = App::ReadShapes(std::string(Config::INPUT_FILE));
+    auto shapes = App::ReadShapes(Config::INPUT_FILE);
     if (shapes.empty())
     {
         std::cerr << Config::MSG_NO_SHAPES << std::endl;

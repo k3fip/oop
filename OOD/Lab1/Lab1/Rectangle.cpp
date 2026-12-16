@@ -1,6 +1,5 @@
 #include "Rectangle.h"
 #include "Config.h"
-#include <algorithm>
 #include <cmath>
 
 Rectangle::Rectangle(Point p1, Point p2)

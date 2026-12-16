@@ -17,7 +17,6 @@ namespace Config
     const std::string KW_TRIANGLE = "TRIANGLE";
     const std::string KW_RECTANGLE = "RECTANGLE";
     const std::string KW_CIRCLE = "CIRCLE";
-    const std::string KW_UNKNOWN = "UNKNOWN";
 
     constexpr char ASSIGN_CHAR = '=';
     constexpr char TERMINATOR = ';';

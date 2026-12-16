@@ -1,8 +1,6 @@
 #pragma once
 
 #include "IShape.h"
-#include <vector>
-
 
 class Triangle : public IShape 
 {
